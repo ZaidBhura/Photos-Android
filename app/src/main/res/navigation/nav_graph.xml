@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/albumListFragment">
+
+    <fragment
+        android:id="@+id/albumListFragment"
+        android:name="com.photos.ui.album.AlbumListFragment"
+        android:label="Albums">
+        <action
+            android:id="@+id/action_albumList_to_albumView"
+            app:destination="@id/albumViewFragment" />
+        <action
+            android:id="@+id/action_albumList_to_search"
+            app:destination="@id/searchFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/albumViewFragment"
+        android:name="com.photos.ui.albumview.AlbumViewFragment"
+        android:label="Album">
+        <argument
+            android:name="albumName"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_albumView_to_photoDisplay"
+            app:destination="@id/photoDisplayFragment" />
+        <action
+            android:id="@+id/action_albumView_to_albumList"
+            app:destination="@id/albumListFragment"
+            app:popUpTo="@id/albumListFragment"
+            app:popUpToInclusive="false" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/photoDisplayFragment"
+        android:name="com.photos.ui.photo.PhotoDisplayFragment"
+        android:label="Photo">
+        <argument
+            android:name="albumName"
+            app:argType="string" />
+        <argument
+            android:name="photoPath"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_photoDisplay_to_albumView"
+            app:destination="@id/albumViewFragment"
+            app:popUpTo="@id/albumViewFragment"
+            app:popUpToInclusive="false" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/searchFragment"
+        android:name="com.photos.ui.search.SearchFragment"
+        android:label="Search">
+        <action
+            android:id="@+id/action_search_to_albumList"
+            app:destination="@id/albumListFragment"
+            app:popUpTo="@id/albumListFragment"
+            app:popUpToInclusive="false" />
+    </fragment>
+
+</navigation>
